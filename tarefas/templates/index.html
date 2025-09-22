@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gerenciamento de Tarefas</title>
+</head>
+<body>
+    <h1>Minhas Tarefas</h1>
+    <ul>
+        {% for tarefa in tarefas %}
+        <li>
+            {{ tarefa.titulo }} - {% if tarefa.concluida %}Concluída{% else %}Pendente{% endif %}
+        </li>
+        {% empty %}
+        <li>Nenhuma tarefa cadastrada.</li>
+        {% endfor %}
+    </ul>
+    <nav>
+        <a href="{% url 'problema' %}">Problema</a> |
+        <a href="{% url 'solucao' %}">Solução</a> |
+        <a href="{% url 'autor' %}">Autor</a>
+    </nav>
+</body>
+</html>
