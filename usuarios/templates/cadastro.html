@@ -1,0 +1,10 @@
+<form method="POST">
+    {% csrf_token %}
+    <h2>Cadastro</h2>
+    <input type="text" name="username" placeholder="Usuário" required>
+    <input type="password" name="senha" placeholder="Senha" required>
+    <button type="submit">Cadastrar</button>
+    {% if erro %}
+        <p>{{ erro }}</p>
+    {% endif %}
+</form>
